@@ -2,7 +2,7 @@
 
 [Perceptually Aligned Evaluation of Style Transfer](https://arxiv.org/pdf/2610.10003) · Eurographics 2027
 
-ASTRA-Score predicts how people judge a stylised image given its content and style references. It returns three scores for **content preservation**, **style fidelity** and **overall preference**. Use `overall` for a single measure of preference. It comes from a separately trained predictor and can disagree with the other two scores.
+ASTRA-Score predicts how people judge a stylised image given its content and style references. It returns three scores for **content preservation**, **style fidelity** and **overall preference**. Use `overall` for a single measure of preference. 
 
 ## Score three images
 
@@ -76,6 +76,11 @@ The [attribute implementation](low%20level%20visual%20attributes%20calculation/R
 
 ## Citation and credits
 
-Yang Deng, Eleftherios Ioannou, David Mould, Steve Maddock, Paul L. Rosin and Yu-Kun Lai. *Perceptually Aligned Evaluation of Style Transfer*. [arXiv:2610.10003](https://arxiv.org/abs/2610.10003).
-
-The example photograph is by MrClean1982 via [NPRgeneral](https://gigl.scs.carleton.ca/benchmark.html). The style reference is by Katsushika Hokusai. The optional attribute code retains the [MLV licence](low%20level%20visual%20attributes%20calculation/MLV-LICENCE.txt). No project-wide licence has been assigned.
+```
+@article{deng2026perceptually,
+  title={Perceptually Aligned Evaluation of Style Transfer},
+  author={Deng, Yang and Ioannou, Eleftherios and Mould, David and Maddock, Steve and Rosin, Paul L and Lai, Yu-Kun},
+  journal={arXiv preprint arXiv:2610.10003},
+  year={2026}
+}
+```
