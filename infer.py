@@ -11,6 +11,7 @@ from torch.nn.functional import cosine_similarity
 from torchvision import transforms
 from torchvision.models.vgg import make_layers
 
+SCORE_SCALE = 1000.0
 MODELS = Path(__file__).resolve().parent / "models"
 TRANSFORM = transforms.Compose([
     transforms.Resize((224, 224)),
@@ -36,7 +37,7 @@ class _Head(nn.Module):
 
 
 class AstraScore:
-    """Load once and call with three paths for each image triple."""
+    """Load once and return three preference scores on the ×1000 scale."""
 
     def __init__(self, device="cpu", models=MODELS):
         self.device = device
@@ -81,11 +82,12 @@ class AstraScore:
             diff.abs(), gs * s, diff.abs().mean(1, keepdim=True),
             (diff * diff).mean(1, keepdim=True)
         ], dim=1)
-        return {
+        raw_scores = {
             "content": self.heads["content"](content_features),
             "style": self.heads["style"](style_features),
             "overall": self.heads["overall"](torch.cat([content_features, style_features], dim=1)),
         }
+        return {name: value * SCORE_SCALE for name, value in raw_scores.items()}
 
 
 def score(content, style, stylised, device="cpu"):
