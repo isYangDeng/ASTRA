@@ -1,6 +1,6 @@
 # ASTRA-Score
 
-[Perceptually Aligned Evaluation of Style Transfer](https://arxiv.org/pdf/2610.10003) · Eurographics 2027
+[Perceptually Aligned Evaluation of Style Transfer](https://arxiv.org/pdf/2610.10003)
 
 ASTRA-Score predicts how people judge a stylised image given its content and style references. It returns three scores for **content preservation**, **style fidelity** and **overall preference**. Use `overall` for a single measure of preference. 
 
